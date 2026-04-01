@@ -1,0 +1,27 @@
+Data Cleaning Report
+====================
+
+Initial State: 51290 rows, 24 columns.
+
+Issue 1: Missing Values Found
+  - Postal Code: 41296 missing values
+  * Fix: Filled missing 'Postal Code' values with 'Unknown'.
+  * Fix: Dropped remaining rows with missing values.
+
+Issue 2: No Duplicate Rows Found.
+
+Issue 3: Incorrect Data Types (Dates as strings)
+  * Fix: Converted 'Order Date' and 'Ship Date' from strings to datetime.
+
+Feature Engineering: Added Derived Business Columns
+  * Added: 'Order Year', 'Order Month', 'Order Quarter'
+  * Added: 'Delivery Days' (calculated as Ship Date minus Order Date)
+  * Added: 'Profit Margin %' (Profit / Sales * 100)
+
+Feature Engineering: Added Loss Orders Flag 
+  * Added: 'Loss Orders' (Yes if Profit < 0, else No)
+
+Final State
+Final Count: 51290 rows, 30 columns.
+
+Status: Data cleaning completed successfully.
